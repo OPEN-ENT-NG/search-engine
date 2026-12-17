@@ -30,14 +30,15 @@ Dans le fichier `/search-engine/deployment/searchengine/conf.json.template` :
 
 Configurer l'application de la manière suivante :
 <pre>
-{
-      "name": "fr.openent~search-engine~0.1-SNAPSHOT",
+    {
+      "name": "fr.openent~search-engine~${searchEngineVersion}",
       "config": {
         "main" : "fr.openent.searchengine.SearchEngine",
         "port" : 8053,
         "app-name" : "Searchengine",
     	"app-address" : "/searchengine",
     	"app-icon" : "searchengine-large",
+        "app-type" : "END_USER",
         "host": "${host}",
         "ssl" : $ssl,
         "auto-redeploy": false,
@@ -49,7 +50,8 @@ Configurer l'application de la manière suivante :
         "max-sec-time-allowed" : 4,
         "paging-size-per-collection" : 10,
         "search-word-min-size" : 4
-}
+      }
+    }
 </pre>
 Les paramètres de configurations suivant peuvent être omis et comportent les valeurs par défaut spécifiées ci-dessus (Extrait de configuration) :
 
@@ -59,13 +61,7 @@ Les paramètres de configurations suivant peuvent être omis et comportent les v
 
  - "search-word-min-size" : Entier qui détermine la taille minimale des mots retenus pour effectuer la recherche.
 
-Associer une route d'entée à la configuration du module proxy intégré (`"name": "fr.openent~search-engine~0.1-SNAPSHOT"`) :
-<pre>
-	{
-		"location": "/searchengine",
-		"proxy_pass": "http://localhost:8053"
-	}
-</pre>
+Il n'y a plus de route à déclarer : dans le springboard, Traefik envoie `/searchengine` au module, que vertx-service-launcher enregistre automatiquement (préfixe tiré de `path-prefix`, ou à défaut du nom de la classe `main` en minuscules).
 
 
 
