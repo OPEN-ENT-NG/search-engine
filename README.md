@@ -16,8 +16,10 @@ L'application moteur de recherche utilise le pattern "Publication/Souscription".
 ## Construction
 
 <pre>
-		gradle copyMod
+		./build.sh init clean install
 </pre>
+
+Le build tourne dans Docker (backend Maven uniquement). `init` génère le `.env` et le `build.compose.yaml` utilisés par les commandes suivantes.
 
 ## Déployer dans ent-core
 
